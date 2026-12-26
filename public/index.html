@@ -354,6 +354,15 @@ button.cb-x.login-close{position:absolute;right:14px;top:14px;z-index:5}
   dialog ::-webkit-scrollbar-track,dialog::-webkit-scrollbar-track,textarea::-webkit-scrollbar-track{background:transparent}
 }
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--sb-b) var(--sb-track)}}
+/* space between the glass section cards, so they do not touch or overlap */
+main>section:not(.dark):not(.page-hero):not(.plain){margin:20px 12px;padding:44px 0}
+/* smaller collection section */
+main>section#mood{padding:28px 0}
+#mood .wrap{max-width:720px}
+#mood h2{font-size:clamp(22px,3vw,32px);margin:4px 0 8px}
+#mood .sub{font-size:14px;margin:0 auto 18px}
+#mood .wide{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+@media(max-width:600px){main>section:not(.dark):not(.page-hero):not(.plain){margin:14px 8px;padding:32px 0}main>section#mood{padding:22px 0}}
 </style>
 </head>
 <body class="page-home">
@@ -459,7 +468,7 @@ button.cb-x.login-close{position:absolute;right:14px;top:14px;z-index:5}
 <div class="note">Prices per piece. Fill a gift box of 4 with your favourites.</div>
 </div></section>
 
-<section id="packs" style="padding-top:0"><div class="wrap center">
+<section id="packs"><div class="wrap center">
 <div class="eyebrow">Ready Packs</div>
 <h2 class="rv">Little Bites of Happiness</h2>
 <p class="sub rv">Premium quality ingredients, loaded with real dry fruits, no artificial flavours, homemade with love.</p>
@@ -471,7 +480,7 @@ button.cb-x.login-close{position:absolute;right:14px;top:14px;z-index:5}
 <div class="pc rv"><h3>Sweet Pack</h3><p>5 Dry Fruits Bites</p><div class="pr">₹70</div><div class="cb-actions"><button type="button" class="btn ghost" data-add="Sweet Pack (5 Dry Fruits Bites)">Add to cart</button><a class="btn" href="/checkout.html" data-order="Sweet Pack (5 Dry Fruits Bites)">Order Now</a></div></div>
 </div></div></div></section>
 
-<section id="mood" style="padding-top:0"><div class="wrap center">
+<section id="mood"><div class="wrap center">
 <div class="eyebrow">The Choco Buzz Collection</div>
 <h2 class="rv">Premium Chocolates for Every Mood</h2>
 <p class="sub rv">Gold, purple and dark wrapped chocolates in handy jars, made with love and perfect for sharing and gifting.</p>
