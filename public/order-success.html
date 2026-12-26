@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Order confirmed | Choco Buzz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('cb_theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style>
+:root{--bg:linear-gradient(135deg,#1c1029,#3b1c4e 55%,#2c2420);--text:#fbf3ea;--muted:#cbb8d2;--line:rgba(255,255,255,.17);--glass:rgba(255,255,255,.075);--accent:#f4d28a;color-scheme:dark}
+:root[data-theme="light"]{--bg:linear-gradient(135deg,#fbeee4,#efdcf2 55%,#f8edd4);--text:#2f1d28;--muted:#6f596b;--line:rgba(94,58,100,.17);--glass:rgba(255,255,255,.62);--accent:#80571a;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;padding:24px 14px;display:grid;place-items:center;background:var(--bg) fixed;color:var(--text);font:15px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
+main{width:min(540px,100%);padding:30px 24px;border-radius:30px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 28px 80px rgba(10,4,20,.25),inset 0 1px 0 rgba(255,255,255,.2);text-align:center;animation:rise .5s both}
+h1{margin:14px 0 4px;font:600 28px/1.25 'Playfair Display',Georgia,serif}
+.tick{width:84px;height:84px;margin:auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#7fe0ac,#2f9e6b);box-shadow:0 0 0 10px rgba(79,178,134,.18);animation:pop .6s .15s both cubic-bezier(.2,1.6,.4,1)}
+.tick svg{width:42px;height:42px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;animation:draw .5s .55s both}
+.id{display:inline-block;margin:14px 0;padding:9px 20px;border-radius:999px;border:1px dashed var(--accent);color:var(--accent);font-weight:700;font-size:17px}
+section{margin:6px 0 18px;padding:16px;border-radius:20px;border:1px solid var(--line);text-align:left}
+h2{margin:0 0 8px;font:600 18px 'Playfair Display',Georgia,serif}
+.line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.line:last-child{border:0}.total{font-weight:700;font-size:17px;color:var(--accent)}
+p{margin:6px 0;overflow-wrap:anywhere}small,.muted{color:var(--muted)}
+a.btn{display:flex;justify-content:center;margin-top:10px;padding:14px;border-radius:999px;border:1px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
+a.gold{background:linear-gradient(110deg,#f8e2a8,#e9b44c 60%,#d69a3a);color:#2a140c;border-color:transparent}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}@keyframes pop{from{transform:scale(0)}}@keyframes draw{from{stroke-dashoffset:40}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* close button */
+button.cb-x.cb-x{position:relative;isolation:isolate;width:32px;height:32px;min-height:32px;flex:0 0 32px;display:grid;place-items:center;margin:0;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;transform:none;box-shadow:0 6px 18px rgba(169,91,192,.28);-webkit-backdrop-filter:none;backdrop-filter:none;transition:box-shadow .3s,scale .2s}
+button.cb-x::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#e9b44c,#a95bc0,#ff8fa3,#e9b44c);z-index:-2;transition:rotate .6s cubic-bezier(.3,1.4,.5,1)}
+button.cb-x::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#2b1b3b;z-index:-1;transition:inset .3s}
+:root[data-theme="light"] button.cb-x::after{background:#fff8f4}
+button.cb-x svg{width:14px;height:14px;transition:rotate .35s cubic-bezier(.3,1.6,.5,1)}
+button.cb-x.cb-x:hover{background:none;box-shadow:0 8px 26px rgba(233,180,76,.55);scale:1.06}
+button.cb-x:hover::before{rotate:220deg}
+button.cb-x:hover::after{inset:3px}
+button.cb-x:hover svg{rotate:90deg}
+button.cb-x:active{scale:.92}
+button.cb-x:focus-visible{outline:3px solid #e9b44c;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button.cb-x,button.cb-x::before,button.cb-x svg{transition:none}}
+</style>
+<style>
+/* themed scrollbar */
+:root{--sb-track:#1c1029;--sb-a:#f4d28a;--sb-b:#a95bc0}
+:root[data-theme="light"]{--sb-track:#f6e9e0;--sb-a:#c9902f;--sb-b:#7b3f74}
+@supports selector(::-webkit-scrollbar){
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-track{background:var(--sb-track)}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--sb-a),var(--sb-b)) padding-box;border:3px solid transparent;border-radius:999px;min-height:48px}
+  ::-webkit-scrollbar-thumb:hover{border-width:2px}
+  ::-webkit-scrollbar-corner{background:var(--sb-track)}
+  dialog ::-webkit-scrollbar-track,dialog::-webkit-scrollbar-track,textarea::-webkit-scrollbar-track{background:transparent}
+}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--sb-b) var(--sb-track)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="tick" id="tick" hidden><svg viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 7"/></svg></div>
+  <h1 id="title">Loading your order…</h1><p class="muted" id="sub"></p>
+  <div id="order" hidden></div>
+  <a class="btn gold" id="trackBtn" hidden>Track this order</a>
+  <a class="btn" href="/">Continue shopping</a>
+</main>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const say=(t,s)=>{$('#title').textContent=t;$('#sub').textContent=s};
+try{
+  const id=new URLSearchParams(location.search).get('order')||'';
+  const cfg=await (await fetch('/api/config')).json(), db=createClient(cfg.url,cfg.anon);
+  const {data:{session}}=await db.auth.getSession();
+  if(!session)say('Please sign in','Open the shop and sign in to see your order.');
+  else{
+    const {data:o}=await db.from('orders').select('*,order_items(*)').eq(/^CB/.test(id)?'order_no':'id',id).eq('user_id',session.user.id).maybeSingle();
+    if(!o)say('Order not found','Check "My orders" in your account.');
+    else{
+      const paid=!!o.payment_id, sub=o.order_items.reduce((t,i)=>t+i.price*i.qty,0), diff=o.total-sub;
+      $('#tick').hidden=!paid;
+      say(paid?'Payment successful':'Payment not confirmed yet',paid?'Your order is confirmed. Thank you for choosing Choco Buzz!':'If money was taken, contact us on WhatsApp with your order ID.');
+      $('#order').innerHTML=`<div class="id">Order ID: ${esc(o.order_no||o.id)}</div>
+      <section><h2>Order summary</h2>${o.order_items.map(i=>`<div class="line"><span>${esc(i.name)} × ${i.qty}</span><span>₹${i.price*i.qty}</span></div>`).join('')}
+      <div class="line"><span>Items total</span><span>₹${sub}</span></div>${diff?`<div class="line"><span>${diff>0?'Delivery and discount':'Discount'}</span><span>${diff<0?'−':''}₹${Math.abs(diff)}</span></div>`:''}
+      <div class="line total"><span>${paid?'Amount paid':'Order total'}</span><span>₹${o.total}</span></div></section>
+      <section><h2>Delivery details</h2><p><b>${esc(o.name)}</b><br>${esc(o.phone)}<br>${esc(o.address)}</p>${o.notes?`<p><small>Note: ${esc(o.notes)}</small></p>`:''}<p><small>Payment ID: ${esc(o.payment_id)||'not confirmed'}<br>${new Date(o.created_at).toLocaleString('en-IN')}</small></p></section>`;
+      $('#order').hidden=false;
+      if(paid){$('#trackBtn').href='/?track='+(o.order_no||o.id);$('#trackBtn').hidden=false}
+    }
+  }
+}catch(e){console.error(e);say('We could not load your order','Refresh the page, or check "My orders" in your account.')}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+create table profiles(id uuid primary key references auth.users on delete cascade, email text, is_admin boolean not null default false);
+create function new_user() returns trigger language plpgsql security definer set search_path=public as $$ begin insert into profiles(id,email) values(new.id,new.email); return new; end $$;
+create trigger on_user after insert on auth.users for each row execute function new_user();
+insert into profiles(id,email) select id,email from auth.users;
+create function is_admin() returns boolean language sql security definer stable set search_path=public as $$ select exists(select 1 from profiles where id=auth.uid() and is_admin) $$;
+create table products(id serial primary key, name text unique not null, price int not null check(price>0), stock int not null default 100, active boolean not null default true);
+insert into products(name,price) values ('Mix Dry Fruits Bite (Dark)',15),('Mix Dry Fruits Bite (White)',15),('Nutella Bite',20),('Plain Chocolate',10),('Gift Pack',90),('Jar Pack',100),('Sweet Pack',70);
+create table coupons(code text primary key, percent int not null check(percent between 1 and 90), active boolean default true);
+create table orders(id bigserial primary key, user_id uuid not null references auth.users, total int not null, name text not null, phone text not null, address text not null, notes text, status text not null default 'Awaiting payment', razorpay_order_id text unique, payment_id text, created_at timestamptz default now());
+create table order_items(id bigserial primary key, order_id bigint references orders on delete cascade, name text, price int, qty int check(qty>0), product_id int references products);
+create table order_status_history(id bigserial primary key, order_id bigint not null references orders on delete cascade, status text not null check(status in ('Order Received','Order Confirmed','Preparing Your Chocolates','Packed','Shipped','Out for Delivery','Delivered')), message text, created_at timestamptz default now());
+create function sync_status() returns trigger language plpgsql security definer set search_path=public as $$ begin update orders set status=new.status where id=new.order_id; return new; end $$;
+create trigger on_status after insert on order_status_history for each row execute function sync_status();
+create function mark_paid(rzp text, pay text) returns void language plpgsql security definer set search_path=public as $$
+declare o bigint; begin
+ update orders set payment_id=pay where razorpay_order_id=rzp and payment_id is null returning id into o;
+ if o is null then return; end if;
+ update products p set stock=p.stock-i.qty from order_items i where i.order_id=o and i.product_id=p.id;
+ insert into order_status_history(order_id,status) values(o,'Order Received');
+end $$;
+revoke execute on function mark_paid(text,text) from public,anon,authenticated;
+grant execute on function mark_paid(text,text) to service_role;
+alter table profiles enable row level security;
+alter table products enable row level security;
+alter table coupons enable row level security;
+alter table orders enable row level security;
+alter table order_items enable row level security;
+alter table order_status_history enable row level security;
+create policy a on profiles for select using(id=auth.uid() or is_admin());
+create policy a on products for select using(true);
+create policy b on products for all using(is_admin()) with check(is_admin());
+create policy a on coupons for all using(is_admin()) with check(is_admin());
+create policy a on orders for select using(user_id=auth.uid() or is_admin());
+create policy a on order_items for select using(exists(select 1 from orders o where o.id=order_id));
+create policy a on order_status_history for select using(exists(select 1 from orders o where o.id=order_id));
+create policy b on order_status_history for insert with check(is_admin());

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Checkout | Choco Buzz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('cb_theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style>
+:root{--bg:linear-gradient(160deg,#170d22,#2a1538 55%,#221a18);--card:rgba(255,255,255,.06);--field:rgba(255,255,255,.07);--text:#fbf3ea;--muted:#c4b0cc;--line:rgba(255,255,255,.14);--accent:#f4d28a;--solid:#2b1b3b;color-scheme:dark}
+:root[data-theme="light"]{--bg:linear-gradient(160deg,#fbf4ee,#f4eaf5 55%,#fbf3e0);--card:rgba(255,255,255,.82);--field:#fff;--text:#2f1d28;--muted:#70596c;--line:rgba(94,58,100,.16);--accent:#7c5316;--solid:#fff8f4;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg) fixed;color:var(--text);font:15px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e9b44c;outline-offset:2px}
+.wrap{width:min(1080px,100%);margin:auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:var(--card);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
+.brand{font:600 22px 'Playfair Display',Georgia,serif;color:inherit;text-decoration:none}.brand b{color:var(--accent)}
+.secure{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--muted)}
+.secure svg{width:17px;height:17px}
+h1{margin:26px 0 4px;font:600 30px/1.2 'Playfair Display',Georgia,serif}
+.crumbs{margin:0 0 20px;font-size:13px;color:var(--muted)}.crumbs b{color:var(--accent)}
+#form{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start;padding-bottom:40px}
+.card{margin-bottom:20px;padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:0 12px 34px rgba(10,4,20,.1)}
+aside{position:sticky;top:16px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:600 19px 'Playfair Display',Georgia,serif}
+h2 i{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#e9b44c;color:#2a140c;font:700 13px 'Plus Jakarta Sans',sans-serif}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:600}
+input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field)}
+textarea{resize:vertical}
+#area{min-height:1.5em;margin:0;font-size:13px;font-weight:600;color:var(--accent)}
+.item{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:first-child{padding-top:0}
+.sw{width:46px;height:46px;border-radius:13px;box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -5px 8px rgba(0,0,0,.25);background:linear-gradient(140deg,#8a8a8a,#555)}
+.sw.Dark{background:linear-gradient(140deg,#6b3a24,#2a120a)}.sw.White{background:linear-gradient(140deg,#fffaf0,#e7d2a2)}
+.item b{display:block}.item small{color:var(--muted)}
+.price{text-align:right;font-weight:700}
+.ctl{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qty{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--field)}
+.qty button{width:30px;height:30px;border:0;border-radius:50%;background:none;font-size:18px;line-height:1}
+.qty button:hover{background:rgba(233,180,76,.25)}
+.qty span{min-width:26px;text-align:center;font-weight:700}
+.link{border:0;background:none;padding:4px 0;color:var(--muted);font-size:13px;text-decoration:underline}
+.pick-now{border:1px solid var(--accent);border-radius:999px;background:none;padding:6px 12px;font-size:13px;font-weight:700;color:var(--accent)}
+#more{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.prod{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field)}
+.prod b{display:block;font-size:14px;line-height:1.35}.prod small{color:var(--muted)}
+.prod button{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--accent);background:none;color:var(--accent);font-weight:700;font-size:13px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:var(--muted)}
+.line span:last-child{color:var(--text);font-weight:600}
+.total{margin-top:8px;padding-top:14px;border-top:1px dashed var(--line);font-size:19px;font-weight:700;color:var(--text)}
+.total span:last-child{color:var(--accent);font-weight:700}
+.coupon{margin-top:14px}
+.methods{display:grid;gap:10px;margin:0;padding:0;border:0}
+.method{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--field);cursor:pointer}
+.method:has(input:checked){border-color:#e9b44c;box-shadow:0 0 0 2px rgba(233,180,76,.35)}
+.method input{width:18px;height:18px;margin:0;accent-color:#d69a3a}
+.method b{display:block;font-size:14px}.method small{color:var(--muted)}
+#pay{width:100%;margin-top:14px;padding:16px;border:0;border-radius:14px;background:linear-gradient(110deg,#f8e2a8,#e9b44c 60%,#d69a3a);color:#2a140c;font-weight:700;font-size:16px}
+#msg{min-height:1.5em;margin:8px 0 0;text-align:center;color:var(--accent);font-weight:600;font-size:14px}
+.back{display:block;text-align:center;color:var(--muted);font-size:14px}
+#empty{text-align:center}
+#state{padding:40px 0;text-align:center;color:var(--muted)}
+dialog{width:min(420px,calc(100vw - 24px));padding:22px;border-radius:24px;border:1px solid var(--line);background:var(--solid);color:var(--text);text-align:center}
+dialog::backdrop{background:rgba(10,4,20,.55);backdrop-filter:blur(6px)}
+dialog .cb-x{margin-left:auto!important}
+dialog h2{display:block}
+.flav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.flav button{display:grid;justify-items:center;gap:6px;padding:18px 8px;border-radius:18px;border:1px solid var(--line);background:var(--field);font-weight:700}
+.flav button:hover:not(:disabled){border-color:#e9b44c}
+@media(max-width:860px){#form{display:flex;flex-direction:column;align-items:stretch;gap:0}#form>div,aside{display:contents}#sumCard{order:1}#moreCard{order:2}#form>div>section:first-child{order:3}#payCard{order:4}h1{font-size:26px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card{padding:16px}#more{grid-template-columns:1fr}}
+/* close button */
+button.cb-x.cb-x{position:relative;isolation:isolate;width:32px;height:32px;min-height:32px;flex:0 0 32px;display:grid;place-items:center;margin:0;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;transform:none;box-shadow:0 6px 18px rgba(169,91,192,.28);-webkit-backdrop-filter:none;backdrop-filter:none;transition:box-shadow .3s,scale .2s}
+button.cb-x::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#e9b44c,#a95bc0,#ff8fa3,#e9b44c);z-index:-2;transition:rotate .6s cubic-bezier(.3,1.4,.5,1)}
+button.cb-x::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#2b1b3b;z-index:-1;transition:inset .3s}
+:root[data-theme="light"] button.cb-x::after{background:#fff8f4}
+button.cb-x svg{width:14px;height:14px;transition:rotate .35s cubic-bezier(.3,1.6,.5,1)}
+button.cb-x.cb-x:hover{background:none;box-shadow:0 8px 26px rgba(233,180,76,.55);scale:1.06}
+button.cb-x:hover::before{rotate:220deg}
+button.cb-x:hover::after{inset:3px}
+button.cb-x:hover svg{rotate:90deg}
+button.cb-x:active{scale:.92}
+button.cb-x:focus-visible{outline:3px solid #e9b44c;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button.cb-x,button.cb-x::before,button.cb-x svg{transition:none}}
+
+</style>
+<style>
+/* themed scrollbar */
+:root{--sb-track:#1c1029;--sb-a:#f4d28a;--sb-b:#a95bc0}
+:root[data-theme="light"]{--sb-track:#f6e9e0;--sb-a:#c9902f;--sb-b:#7b3f74}
+@supports selector(::-webkit-scrollbar){
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-track{background:var(--sb-track)}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--sb-a),var(--sb-b)) padding-box;border:3px solid transparent;border-radius:999px;min-height:48px}
+  ::-webkit-scrollbar-thumb:hover{border-width:2px}
+  ::-webkit-scrollbar-corner{background:var(--sb-track)}
+  dialog ::-webkit-scrollbar-track,dialog::-webkit-scrollbar-track,textarea::-webkit-scrollbar-track{background:transparent}
+}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--sb-b) var(--sb-track)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">Choco <b>Buzz</b></a>
+  <span class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout</span></div></header>
+<main class="wrap">
+  <h1>Checkout</h1>
+  <p class="crumbs">Cart › <b>Delivery and payment</b> › Confirmation</p>
+  <p id="state">Loading…</p>
+  <div id="form" hidden>
+    <div>
+      <section class="card"><h2><i>1</i>Delivery address</h2>
+        <div class="grid">
+          <label class="f">Full name<input id="name" autocomplete="name" maxlength="80"></label>
+          <label class="f">Mobile number<input id="phone" inputmode="numeric" autocomplete="tel-national" maxlength="10"></label>
+          <label class="f full">Full address<textarea id="address" rows="3" autocomplete="street-address" maxlength="300" placeholder="House number, street, area, landmark"></textarea></label>
+          <label class="f full">PIN code<input id="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit PIN code" aria-describedby="area"></label>
+          <p id="area" class="full" role="status"></p>
+        </div>
+      </section>
+      <section class="card" id="moreCard"><h2>Add more chocolates</h2><div id="more"></div></section>
+    </div>
+    <aside>
+      <section class="card" id="sumCard"><h2>Order summary <small id="count"></small></h2>
+        <div id="items"></div><div id="sum"></div>
+        <label class="f coupon">Coupon code (optional)<input id="coupon" autocapitalize="characters"></label>
+      </section>
+      <section class="card" id="payCard"><h2><i>2</i>Payment</h2>
+        <fieldset class="methods" aria-label="Payment method">
+          <label class="method"><input type="radio" name="method" value="upi" checked><span><b id="upiName">UPI</b><small>Google Pay, PhonePe, Paytm and more</small></span></label>
+          <label class="method"><input type="radio" name="method" value="card"><span><b>Cards and other methods</b><small>Debit card, credit card, net banking</small></span></label>
+        </fieldset>
+        <button type="button" id="pay">Pay now</button>
+        <p id="msg" role="status"></p>
+        <a class="back" href="/#catalog">Continue shopping</a>
+      </section>
+    </aside>
+  </div>
+</main>
+<dialog id="pop"><button type="button" class="cb-x" id="popX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10"/><path d="M17 7L7 17"/></svg></button><h2 id="popTitle"></h2><p id="popText"></p><div id="popBody"></div></dialog>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+const $=s=>document.querySelector(s);
+// Delivery: Akola city is free above ₹100, everywhere else free above ₹499, otherwise ₹50.
+// The same rule is in public/shop.js, public/checkout.html and api/create-order.js: change all three together.
+const AKOLA_PINS=['444001','444002','444003','444004','444005','444006','444007'];
+const DELIVERY_FEE=50, FREE_ABOVE_AKOLA=100, FREE_ABOVE_OTHER=499;
+const deliveryFee=(subtotal,pin)=>subtotal>(AKOLA_PINS.includes(pin)?FREE_ABOVE_AKOLA:FREE_ABOVE_OTHER)?0:DELIVERY_FEE;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const popup=(t,x,html='')=>{$('#popTitle').textContent=t;$('#popText').textContent=x;$('#popBody').innerHTML=html;if(!$('#pop').open)$('#pop').showModal()};
+$('#popX').onclick=()=>$('#pop').close();
+const say=t=>$('#msg').textContent=t;
+const mobile=/Android|iPhone|iPad/i.test(navigator.userAgent);
+$('#upiName').textContent=mobile?'UPI app':'UPI (scan QR code)';
+try{
+  const cfg=await (await fetch('/api/config')).json(), db=createClient(cfg.url,cfg.anon);
+  const {data:{session}}=await db.auth.getSession();
+  if(!session){
+    sessionStorage.setItem('next',JSON.stringify({url:'/checkout.html',at:Date.now()}));
+    location.replace('/?signin=1');
+  }else await start(db,session);
+}catch(e){console.error(e);$('#state').textContent='Checkout could not load. Please refresh the page.'}
+
+async function start(db,session){
+  const {data:products,error}=await db.from('products').select('*').eq('active',true);
+  if(error)throw error;
+  const FLAVOURS=['Dark','White'];
+  const base=n=>n.replace(/\s*\((Dark|White)\)$/,'');
+  const product=id=>products.find(p=>p.id===id);
+  // some chocolates are stored as separate "(Dark)" and "(White)" products, others as one
+  const variant=(name,f)=>products.find(p=>p.name===`${name} (${f})`)||products.find(p=>p.name===name);
+  let cart=[];
+  try{cart=JSON.parse(localStorage.getItem('cb')||'[]')}catch{}
+  cart=cart.filter(c=>product(c.id)&&product(c.id).stock>0&&c.qty>0);
+  for(const c of cart)c.f=product(c.id).name.match(/\((Dark|White)\)$/)?.[1]||(FLAVOURS.includes(c.f)?c.f:undefined);
+  const keep=()=>localStorage.setItem('cb',JSON.stringify(cart));
+  const inCart=id=>cart.reduce((t,c)=>t+(c.id===id?c.qty:0),0);
+  const subtotal=()=>cart.reduce((t,c)=>t+product(c.id).price*c.qty,0);
+  const addLine=(id,f,qty)=>{const c=cart.find(c=>c.id===id&&c.f===f);c?c.qty+=qty:cart.push({id,f,qty})};
+
+  // ask which chocolate, every time something is added
+  function choose(name,title,done){
+    popup(title,name,`<div class="flav">${FLAVOURS.map(f=>{const p=variant(name,f),out=!p||inCart(p.id)>=p.stock;
+      return `<button type="button" data-f="${f}" ${out?'disabled':''}><span class="sw ${f}"></span>${f} Chocolate<small>${out?'No more stock':'₹'+p.price}</small></button>`}).join('')}</div>`);
+    $('#popBody').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{$('#pop').close();done(variant(name,b.dataset.f),b.dataset.f)});
+  }
+
+  const pinNow=()=>/^[1-9]\d{5}$/.test($('#pin').value)?$('#pin').value:'';
+  function total(){
+    const sub=subtotal(),pin=pinNow(),fee=pin&&sub?deliveryFee(sub,pin):null;
+    $('#sum').innerHTML=sub?`<div class="line"><span>Items total</span><span>₹${sub}</span></div><div class="line"><span>Delivery</span><span>${fee===null?'Enter PIN code':fee?'₹'+fee:'Free'}</span></div><div class="line total"><span>${fee===null?'Subtotal':'To pay'}</span><span>₹${sub+(fee||0)}</span></div>`:'';
+    $('#pay').textContent=sub&&fee!==null?`Pay ₹${sub+fee}`:'Pay now';
+    $('#pay').disabled=!sub;
+  }
+  function draw(){
+    const n=cart.reduce((t,c)=>t+c.qty,0);
+    $('#count').textContent=n?`(${n} item${n>1?'s':''})`:'';
+    $('#items').innerHTML=cart.map((c,i)=>{const p=product(c.id);
+      return `<div class="item"><span class="sw ${c.f||''}"></span><div><b>${esc(base(p.name))}</b><small>${c.f?c.f+' Chocolate':'Chocolate not chosen'} · ₹${p.price} each</small></div><span class="price">₹${p.price*c.qty}</span>
+      <div class="ctl"><span class="qty"><button type="button" data-i="${i}" data-do="less" aria-label="One less">−</button><span>${c.qty}</span><button type="button" data-i="${i}" data-do="more" aria-label="One more">+</button></span>
+      ${c.f?'':`<button type="button" class="pick-now" data-i="${i}" data-do="pick">Choose chocolate</button>`}<button type="button" class="link" data-i="${i}" data-do="drop">Remove</button></div></div>`}).join('')||'<p id="empty">Your cart is empty. Add a chocolate to continue.</p>';
+    total();
+  }
+  $('#items').addEventListener('click',e=>{
+    const b=e.target.closest('[data-do]');if(!b)return;
+    const c=cart[b.dataset.i],name=base(product(c.id).name),act=b.dataset.do;
+    say('');
+    if(act==='more')return choose(name,'Choose chocolate for one more',(p,f)=>{addLine(p.id,f,1);keep();draw()});
+    if(act==='pick')return choose(name,'Choose your chocolate',(p,f)=>{cart.splice(cart.indexOf(c),1);addLine(p.id,f,c.qty);keep();draw()});
+    if(act==='less')c.qty--;
+    if(act==='drop'||c.qty<1)cart.splice(cart.indexOf(c),1);
+    keep();draw();
+  });
+  const names=[...new Set(products.map(p=>base(p.name)))];
+  $('#more').innerHTML=names.map((n,i)=>{const list=products.filter(p=>base(p.name)===n),out=list.every(p=>p.stock<1);
+    return `<div class="prod"><span><b>${esc(n)}</b><small>₹${list[0].price}</small></span><button type="button" data-add="${i}" ${out?'disabled':''} aria-label="Add ${esc(n)}">${out?'Sold out':'Add'}</button></div>`}).join('');
+  $('#more').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)choose(names[b.dataset.add],'Choose your chocolate',(p,f)=>{addLine(p.id,f,1);keep();draw();say('')})});
+
+  // city, taluka and state for the PIN code
+  let area='',asked='',unknown=false;
+  async function place(){
+    const pin=pinNow();
+    if(pin===asked)return;
+    asked=pin;area='';unknown=false;
+    if(!pin){$('#area').textContent='';return}
+    $('#area').textContent='Finding your city…';
+    let j={},ok=false;
+    try{const r=await fetch('/api/pincode?pin='+pin);j=await r.json();ok=r.ok}catch{}
+    if(asked!==pin)return;
+    if(ok){
+      area=[j.city,j.taluka&&'Taluka '+j.taluka,j.state].filter(Boolean).join(', ');
+      $('#area').textContent=area;
+    }else{unknown=ok===false&&j.error==='This PIN code was not found.';if(!unknown)asked='';$('#area').textContent=j.error||'City could not be detected right now.'}
+  }
+  const changed=()=>{total();place()};
+  // take the PIN from the address unless the buyer typed it in the PIN box
+  let typed=false;
+  const fromAddress=()=>{if(typed)return;const m=$('#address').value.match(/(?<!\d)[1-9]\d{2} ?\d{3}(?!\d)/g);$('#pin').value=m?m.at(-1).replace(' ',''):'';changed()};
+  $('#address').addEventListener('input',fromAddress);
+  $('#pin').addEventListener('input',()=>{$('#pin').value=$('#pin').value.replace(/\D/g,'');typed=!!$('#pin').value;say('');changed()});
+
+  draw();$('#state').hidden=true;$('#form').hidden=false;
+  const {data:p}=await db.from('profiles').select('*').eq('id',session.user.id).single();
+  for(const [id,v] of [['#name',p?.full_name],['#phone',p?.phone],['#address',p?.address]])if(v&&!$(id).value)$(id).value=v;
+  fromAddress();
+
+  async function pay(){
+    const upi=$('input[name=method]:checked').value==='upi';
+    if(cart.some(c=>!c.f))return say('Choose Dark or White chocolate for each item.');
+    if(!$('#name').value.trim()||!/^[6-9]\d{9}$/.test($('#phone').value.trim())||$('#address').value.trim().length<10)return say('Enter your name, 10-digit mobile number and full address.');
+    if(!pinNow())return say('Enter your 6-digit PIN code.');
+    if(unknown&&asked===pinNow())return say('Check your PIN code. It was not found.');
+    $('#pay').disabled=true;say('Starting payment…');
+    let o;
+    try{
+      const {data:{session:now}}=await db.auth.getSession();
+      const r=await fetch('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+now?.access_token},body:JSON.stringify({cart,name:$('#name').value,phone:$('#phone').value.trim(),address:$('#address').value,pincode:pinNow(),area,coupon:$('#coupon').value})});
+      o=await r.json();
+      if(!r.ok){total();return say(o.error)}
+    }catch{total();return say('Payment could not be started. Please try again.')}
+    total();say('');
+    if(!window.Razorpay)return popup('Payment window did not load','Please refresh the page and try again.');
+    const only=upi?{config:{display:{blocks:{u:{name:'Pay with a UPI app',instruments:[{method:'upi',flows:[mobile?'intent':'qr']}]}},sequence:['block.u'],preferences:{show_default_blocks:false}}}}:{};
+    new window.Razorpay({...only,webview_intent:true,prefill:{email:session.user.email,contact:'+91'+$('#phone').value.trim()},key:o.key,order_id:o.rzp,amount:o.amount,name:'Choco Buzz',handler:async x=>{
+      $('#pay').disabled=true;say('Confirming your payment…');
+      const v=await fetch('/api/verify-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)}).catch(()=>null);
+      const j=await v?.json().catch(()=>({}));
+      if(v?.ok){localStorage.removeItem('cb');location.replace('/order-success.html?order='+encodeURIComponent(j.id))}
+      else{say('');popup('We could not confirm your payment','Please contact us on WhatsApp with payment ID '+x.razorpay_payment_id+'.')}
+    }}).open();
+  }
+  $('#pay').onclick=pay;
+}
+</script>
+</body>
+</html>

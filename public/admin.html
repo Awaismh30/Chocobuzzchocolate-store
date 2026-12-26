@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Choco Buzz admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('cb_theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style>
+:root{--bg:#170f22;--text:#fbf3ea;--muted:#c6b3cd;--line:rgba(255,255,255,.15);--glass:rgba(255,255,255,.065);--hover:rgba(255,255,255,.13);--gold:#e9b44c;--accent:#f4d28a;--solid:#2a1b39;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f8eee9;--text:#2f1d28;--muted:#6f596b;--line:rgba(94,58,100,.16);--glass:rgba(255,255,255,.55);--hover:rgba(255,255,255,.9);--accent:#80571a;--solid:#fff;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0;line-height:1.25}
+.blob{position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(80px);opacity:.45;z-index:-1;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.blob.a{background:#8a3fa8;top:-14vmax;left:-12vmax}.blob.b{background:#d99a3a;bottom:-18vmax;right:-10vmax;animation-delay:-6s}.blob.c{background:#3f7d6a;top:34%;left:38%;width:30vmax;height:30vmax;animation-delay:-11s}
+[data-theme="light"] .blob{opacity:.3}
+@keyframes drift{to{transform:translate(9vmax,6vmax) scale(1.18)}}
+.wrap{max-width:1160px;margin:auto;padding:16px}
+.glass{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);box-shadow:0 18px 50px rgba(10,4,20,.18),inset 0 1px 0 rgba(255,255,255,.14)}
+.glass:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(260px circle at var(--x,-300px) var(--y,-300px),rgba(244,210,138,.16),transparent 65%)}
+.lift{transition:transform .25s,border-color .25s}.lift:hover{transform:translateY(-3px);border-color:rgba(233,180,76,.55)}
+.rise{animation:rise .45s both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;margin-bottom:14px}
+header h1{font-size:23px;margin-right:auto;background:linear-gradient(90deg,var(--text),var(--accent),var(--text));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:200%}}
+button,.button{min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:inherit;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,transform .15s,filter .2s}
+button:hover,.button:hover{background:var(--hover)}button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:wait}
+.gold{background:linear-gradient(110deg,#f8e2a8,#e9b44c 60%,#d69a3a);color:#2a140c;border-color:transparent}.gold:hover{background:linear-gradient(110deg,#f8e2a8,#e9b44c 60%,#d69a3a);filter:brightness(1.07)}
+input,select,textarea{width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:400 14px 'Plus Jakarta Sans',system-ui,sans-serif}
+select option{background:var(--solid);color:var(--text)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
+nav{display:flex;gap:6px;padding:6px;margin-bottom:16px;border-radius:999px;overflow-x:auto;position:sticky;top:8px;z-index:5}
+nav button{flex:1;border-color:transparent;background:transparent;white-space:nowrap}
+nav button[aria-selected="true"]{background:var(--gold);color:#2a140c}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px}
+.stat{padding:18px 20px}.stat b{display:block;font:600 34px 'Playfair Display',Georgia,serif;color:var(--accent);overflow-wrap:anywhere}.stat span{font-size:13px;color:var(--muted)}
+.panel{padding:20px;margin-bottom:14px}.panel h2{font-size:19px;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 34px;gap:12px;align-items:center;font-size:13px;margin:9px 0}
+.bar i{display:block;height:9px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#a95bc0,#e9b44c);transform-origin:left;animation:grow .8s both}
+@keyframes grow{from{transform:scaleX(0)}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools input{flex:1;min-width:200px}.tools select{width:auto}
+.card{margin-bottom:12px}
+summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:16px 20px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .who{margin-right:auto;min-width:0;overflow-wrap:anywhere}summary small{display:block;color:var(--muted)}
+.chip{padding:4px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-size:12px;font-weight:700}
+.chip.done{border-color:#4fb286;color:#4fb286}.chip.unpaid{border-color:#e07a6b;color:#e07a6b}
+.body{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:14px}
+.cols h3{font-size:15px;margin-bottom:6px}dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+.line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.history{list-style:none;margin:0;padding:0;font-size:13px}.history li{position:relative;padding:0 0 10px 20px}
+.history li:before{content:"";position:absolute;left:0;top:6px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.history li:not(:last-child):after{content:"";position:absolute;left:4px;top:18px;bottom:0;width:1px;background:var(--line)}
+.history small{color:var(--muted);display:block}
+.update{display:grid;gap:10px;grid-template-columns:220px 1fr auto;margin-top:16px}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:14px}.form .wide{grid-column:1/-1}
+.form .actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+#login{max-width:420px;margin:12vh auto;padding:30px;display:grid;gap:12px;text-align:center}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);padding:12px 22px;border-radius:999px;background:var(--solid);border:1px solid var(--gold);box-shadow:0 14px 40px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),visibility .35s;visibility:hidden;z-index:20;max-width:92vw;text-align:center}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:720px){nav button{padding:8px 10px}.update{grid-template-columns:1fr}header h1{width:100%}.bar{grid-template-columns:130px 1fr 28px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#toast{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 22px;width:max-content}
+#ask{color:var(--text);background:var(--solid);width:min(380px,calc(100vw - 24px));padding:26px;text-align:center}
+#ask::backdrop{background:rgba(10,4,20,.55);backdrop-filter:blur(6px)}
+#ask .cb-x{position:absolute;right:12px;top:12px}
+#ask h2{margin-top:34px}
+/* close button */
+button.cb-x.cb-x{position:relative;isolation:isolate;width:32px;height:32px;min-height:32px;flex:0 0 32px;display:grid;place-items:center;margin:0;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;transform:none;box-shadow:0 6px 18px rgba(169,91,192,.28);-webkit-backdrop-filter:none;backdrop-filter:none;transition:box-shadow .3s,scale .2s}
+button.cb-x::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#e9b44c,#a95bc0,#ff8fa3,#e9b44c);z-index:-2;transition:rotate .6s cubic-bezier(.3,1.4,.5,1)}
+button.cb-x::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#2b1b3b;z-index:-1;transition:inset .3s}
+:root[data-theme="light"] button.cb-x::after{background:#fff8f4}
+button.cb-x svg{width:14px;height:14px;transition:rotate .35s cubic-bezier(.3,1.6,.5,1)}
+button.cb-x.cb-x:hover{background:none;box-shadow:0 8px 26px rgba(233,180,76,.55);scale:1.06}
+button.cb-x:hover::before{rotate:220deg}
+button.cb-x:hover::after{inset:3px}
+button.cb-x:hover svg{rotate:90deg}
+button.cb-x:active{scale:.92}
+button.cb-x:focus-visible{outline:3px solid #e9b44c;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button.cb-x,button.cb-x::before,button.cb-x svg{transition:none}}
+</style>
+<style>
+/* themed scrollbar */
+:root{--sb-track:#1c1029;--sb-a:#f4d28a;--sb-b:#a95bc0}
+:root[data-theme="light"]{--sb-track:#f6e9e0;--sb-a:#c9902f;--sb-b:#7b3f74}
+@supports selector(::-webkit-scrollbar){
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-track{background:var(--sb-track)}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--sb-a),var(--sb-b)) padding-box;border:3px solid transparent;border-radius:999px;min-height:48px}
+  ::-webkit-scrollbar-thumb:hover{border-width:2px}
+  ::-webkit-scrollbar-corner{background:var(--sb-track)}
+  dialog ::-webkit-scrollbar-track,dialog::-webkit-scrollbar-track,textarea::-webkit-scrollbar-track{background:transparent}
+}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--sb-b) var(--sb-track)}}
+</style>
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+<div class="wrap">
+  <form id="login" class="glass rise" hidden>
+    <h2>Choco Buzz admin</h2><p id="why">Sign in with your admin account.</p>
+    <input id="em" type="email" placeholder="Email" autocomplete="email" required>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="gold">Sign in</button>
+    <button type="button" id="google">Sign in with Google</button>
+    <a class="button" href="/">Back to shop</a>
+  </form>
+  <div id="dash" hidden>
+    <header class="glass"><h1>Choco Buzz admin</h1>
+      <button id="refresh">Refresh</button><button id="theme" aria-label="Switch color theme">☀ / ☾</button>
+      <a class="button" href="/">View shop</a><button id="out">Log out</button></header>
+    <nav class="glass" role="tablist">
+      <button role="tab" data-tab="overview">Overview</button><button role="tab" data-tab="orders">Orders</button>
+      <button role="tab" data-tab="customers">Customers</button><button role="tab" data-tab="email">Email</button>
+    </nav>
+    <main>
+      <section id="overview"></section>
+      <section id="orders"><div class="tools"><input id="os" type="search" placeholder="Search order number, name, phone or email"><select id="of" aria-label="Filter by status"></select></div><div id="olist"></div></section>
+      <section id="customers"><div class="tools"><input id="cs" type="search" placeholder="Search name, phone or email"></div><div id="clist"></div></section>
+      <section id="email"><form id="mail" class="glass panel"><h2>Email all customers</h2><div class="form"><input class="wide" id="subject" placeholder="Subject" required><textarea class="wide" id="message" rows="5" placeholder="Message" required></textarea><div class="actions"><button class="gold">Send email</button></div></div></form></section>
+    </main>
+  </div>
+</div>
+<div id="toast" role="status"><span id="toastText"></span><button type="button" class="cb-x" aria-label="Close message" onclick="this.parentNode.classList.remove('on')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10"/><path d="M17 7L7 17"/></svg></button></div>
+<dialog id="ask" class="glass"><button type="button" class="cb-x" id="askX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10"/><path d="M17 7L7 17"/></svg></button><h2>Send email?</h2><p>This email will go to all customers.</p><button type="button" class="gold" id="askYes">Send email</button></dialog>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S=['Order Received','Order Confirmed','Preparing Your Chocolates','Packed','Shipped','Out for Delivery','Delivered'];
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN'), when=d=>d?new Date(d).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
+let timer;
+const toast=t=>{const e=$('#toast');$('#toastText').textContent=t;e.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>e.classList.remove('on'),8000)};
+
+document.addEventListener('pointermove',e=>{const g=e.target.closest?.('.glass');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px')});
+$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('cb_theme',t)};
+function tab(name){$$('main>section').forEach(s=>s.hidden=s.id!==name);$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===name)))}
+$$('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));tab('overview');
+
+const res=await fetch('/api/config').catch(()=>null), cfg=res?.ok?await res.json():{};
+if(!cfg.url||!cfg.anon){$('#login').hidden=false;$('#why').textContent='The server settings are missing. Open the live website, and check the Supabase variables in Vercel.';throw new Error('no config')}
+const db=createClient(cfg.url,cfg.anon);
+let orders=[],people=[];
+
+async function api(path,body){
+  const {data:{session}}=await db.auth.getSession();
+  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session?.access_token},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||'Request failed');
+  return j;
+}
+async function start(){
+  const {data:{user}}=await db.auth.getUser();
+  let admin=false;
+  if(user){const {data}=await db.from('profiles').select('is_admin').eq('id',user.id).single();admin=!!data?.is_admin}
+  $('#dash').hidden=!admin;$('#login').hidden=admin;
+  if(user&&!admin){$('#why').textContent=user.email+' is not an admin account.';await db.auth.signOut()}
+  if(admin)await load();
+}
+async function load(){
+  const [o,p]=await Promise.all([
+    db.from('orders').select('*,order_items(*),order_status_history(*)').order('id',{ascending:false}),
+    db.from('profiles').select('*')]);
+  if(o.error||p.error)return toast('Could not load: '+(o.error||p.error).message);
+  orders=o.data;people=p.data;
+  overview();drawOrders();drawCustomers();
+}
+const profile=id=>people.find(p=>p.id===id)||{};
+const paid=o=>!!o.payment_id;
+const chip=o=>!paid(o)?'<span class="chip unpaid">Awaiting payment</span>':`<span class="chip ${o.status==='Delivered'?'done':''}">${esc(o.status)}</span>`;
+
+function overview(){
+  const ok=orders.filter(paid), stats=[['Total orders',orders.length],['Paid revenue',money(ok.reduce((t,o)=>t+o.total,0))],['To be delivered',ok.filter(o=>o.status!=='Delivered').length],['Delivered',ok.filter(o=>o.status==='Delivered').length],['Awaiting payment',orders.length-ok.length],['Customers',people.filter(p=>!p.is_admin).length]];
+  const counts=S.map(s=>[s,ok.filter(o=>o.status===s).length]), max=Math.max(1,...counts.map(c=>c[1]));
+  $('#overview').innerHTML=`<div class="stats">${stats.map((s,i)=>`<div class="glass stat lift rise" style="animation-delay:${i*60}ms"><b>${s[1]}</b><span>${s[0]}</span></div>`).join('')}</div>
+  <div class="glass panel rise"><h2>Orders by status</h2>${counts.map(c=>`<div class="bar"><span>${c[0]}</span><i><u style="width:${c[1]/max*100}%"></u></i><b>${c[1]}</b></div>`).join('')}</div>
+  <div class="glass panel rise"><h2>Latest orders</h2>${orders.slice(0,5).map(o=>`<div class="line"><span>${esc(o.order_no||o.id)} · ${esc(o.name)}</span><span>${money(o.total)} ${chip(o)}</span></div>`).join('')||'<p class="empty">No orders yet.</p>'}</div>`;
+}
+
+$('#of').innerHTML=['All orders',...S,'Awaiting payment'].map(s=>`<option>${s}</option>`).join('');
+function drawOrders(){
+  const q=$('#os').value.toLowerCase().trim(), f=$('#of').value, open=new Set($$('#olist details[open]').map(d=>d.dataset.id));
+  const list=orders.filter(o=>(f==='All orders'||(f==='Awaiting payment'?!paid(o):paid(o)&&o.status===f))&&(!q||`${o.order_no||o.id} ${o.name} ${o.phone} ${profile(o.user_id).email}`.toLowerCase().includes(q)));
+  $('#olist').innerHTML=list.map(o=>{const u=profile(o.user_id), history=[...o.order_status_history].sort((a,b)=>a.id-b.id);return `<details class="glass card rise" data-id="${o.id}" ${open.has(String(o.id))?'open':''}>
+  <summary><span class="who"><b>${esc(o.order_no||o.id)} · ${esc(o.name)}</b><small>${when(o.created_at)}</small></span><b>${money(o.total)}</b>${chip(o)}</summary>
+  <div class="body"><div class="cols">
+    <div><h3>Buyer</h3><dl><dt>Name</dt><dd>${esc(o.name)}</dd><dt>Account</dt><dd>${esc(u.email)}</dd><dt>Phone</dt><dd>${esc(o.phone)}</dd><dt>Address</dt><dd>${esc(o.address)}</dd><dt>Notes</dt><dd>${esc(o.notes)||'None'}</dd><dt>Payment</dt><dd>${esc(o.payment_id)||'Not confirmed'}</dd></dl>
+      <p><a class="button" target="_blank" rel="noopener" href="https://wa.me/91${String(o.phone).replace(/\D/g,'')}">WhatsApp buyer</a> <button type="button" data-customer="${esc(o.user_id)}">Edit account</button></p></div>
+    <div><h3>Items</h3>${o.order_items.map(i=>`<div class="line"><span>${esc(i.name)} × ${i.qty}</span><span>${money(i.price*i.qty)}</span></div>`).join('')}<div class="line"><b>Order total</b><b>${money(o.total)}</b></div></div>
+    <div><h3>Tracking history</h3><ul class="history">${history.map(h=>`<li>${esc(h.status)}<small>${when(h.created_at)} ${esc(h.message)}</small></li>`).join('')||'<li>No updates yet</li>'}</ul></div>
+  </div>
+  ${paid(o)?`<form class="update" data-order="${o.id}"><select aria-label="New status">${S.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select><input placeholder="Message to buyer (optional)" maxlength="200"><button class="gold">Update status</button></form>`:'<p class="empty">Status can be updated after payment is confirmed. Check this order in Razorpay.</p>'}
+  </div></details>`}).join('')||'<div class="glass empty">No orders match.</div>';
+}
+$('#os').oninput=$('#of').onchange=drawOrders;
+$('#olist').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,btn=f.querySelector('button'),id=+f.dataset.order;btn.disabled=true;
+  const {error}=await db.from('order_status_history').insert({order_id:id,status:f.querySelector('select').value,message:f.querySelector('input').value});
+  if(error){btn.disabled=false;return toast('Not saved: '+error.message)}
+  try{await api('/api/notify',{orderId:id});toast('Status updated and email sent.')}catch(x){toast('Status updated. '+x.message)}
+  await load();
+});
+$('#olist').addEventListener('click',e=>{const id=e.target.dataset.customer;if(!id)return;$('#cs').value=profile(id).email||'';tab('customers');drawCustomers();const d=$('#clist details');if(d)d.open=true});
+
+function drawCustomers(){
+  const q=$('#cs').value.toLowerCase().trim();
+  const list=people.map(p=>{const mine=orders.filter(o=>o.user_id===p.id),last=mine[0]||{};return{...p,name:p.full_name||last.name||'',mobile:p.phone||last.phone||'',addr:p.address||last.address||'',mine}})
+    .filter(p=>!q||`${p.name} ${p.mobile} ${p.email}`.toLowerCase().includes(q));
+  $('#clist').innerHTML=list.map(p=>`<details class="glass card rise"><summary><span class="who"><b>${esc(p.name||String(p.email||'').split('@')[0])}</b><small>${esc(p.email)}</small></span>${p.is_admin?'<span class="chip">Admin</span>':''}<span>${p.mine.length} orders · ${money(p.mine.filter(paid).reduce((t,o)=>t+o.total,0))}</span></summary>
+  <div class="body"><form class="form" data-id="${esc(p.id)}">
+    <label>Full name<input name="full_name" value="${esc(p.name)}" maxlength="80"></label>
+    <label>Email (used to sign in)<input name="email" type="email" value="${esc(p.email)}" required></label>
+    <label>Mobile<input name="phone" inputmode="numeric" value="${esc(p.mobile)}" maxlength="10"></label>
+    <label class="wide">Address<textarea name="address" rows="3" maxlength="300">${esc(p.addr)}</textarea></label>
+    <div class="actions"><button class="gold">Save account</button><button type="button" data-reset="${esc(p.email)}">Email a password code</button></div>
+  </form></div></details>`).join('')||'<div class="glass empty">No customers match.</div>';
+}
+$('#cs').oninput=drawCustomers;
+$('#clist').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,btn=f.querySelector('button');btn.disabled=true;
+  try{await api('/api/admin-customer',{id:f.dataset.id,...Object.fromEntries(new FormData(f))});toast('Account saved.');await load()}
+  catch(x){toast(x.message);btn.disabled=false}
+});
+$('#clist').addEventListener('click',async e=>{
+  const email=e.target.dataset.reset;if(!email)return;
+  try{await api('/api/auth-code',{step:'send',type:'reset',email});toast('Code emailed. Ask the buyer to choose "Forgot password" on the shop to set a new one.')}catch(x){toast(x.message)}
+});
+$('#mail').onsubmit=async e=>{
+  e.preventDefault();
+  const yes=await new Promise(done=>{const d=$('#ask');d.returnValue='';d.onclose=()=>done(d.returnValue==='yes');$('#askX').onclick=()=>d.close();$('#askYes').onclick=()=>d.close('yes');d.showModal()});
+  if(!yes)return;
+  const btn=e.target.querySelector('button');btn.disabled=true;
+  try{const j=await api('/api/notify',{subject:$('#subject').value,message:$('#message').value});toast(`Sent ${j.sent}, failed ${j.failed}.`);e.target.reset()}catch(x){toast(x.message)}
+  btn.disabled=false;
+};
+$('#login').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});if(error)$('#why').textContent=error.message;else start()};
+$('#google').onclick=()=>db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/admin.html'}});
+$('#out').onclick=async()=>{await db.auth.signOut();location.reload()};
+$('#refresh').onclick=async()=>{await load();toast('Refreshed.')};
+start();
+</script>
+</body>
+</html>
