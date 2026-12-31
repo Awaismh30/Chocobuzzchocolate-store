@@ -1,1 +1,17 @@
-{"type":"module","dependencies":{"@supabase/supabase-js":"2.45.4","nodemailer":"6.9.16"}}
+{
+ "type": "module",
+ "dependencies": {
+  "@supabase/supabase-js": "2.45.4",
+  "nodemailer": "6.9.16"
+ },
+ "scripts": {
+  "build:site": "node build.mjs"
+ },
+ "devDependencies": {
+  "esbuild": "0.28.2",
+  "tailwindcss": "4.3.3",
+  "react": "19.2.8",
+  "react-dom": "19.2.8",
+  "react-icons": "5.7.0"
+ }
+}

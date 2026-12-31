@@ -20,9 +20,6 @@ Place a test payment, check it in the Admin panel, publish a status, confirm it 
 2. In Vercel add GMAIL_USER=chocobuzzchocolate@gmail.com and GMAIL_APP_PASSWORD (the 16 characters, no spaces). Redeploy.
 Customers get an email on payment and on each status update. "Email all customers" sends to the first 100 accounts.
 
-## Preview
-Open public/index.html to see the design, shop and cart. Login and payment need the deployed site.
-
 ## UPI
 Phones open UPI apps; desktop shows a UPI QR code. If the QR does not appear, ask Razorpay support to enable UPI QR on your account. Test both with live keys and a small amount.
 
@@ -47,7 +44,7 @@ If a chocolate or pack says "cannot be ordered online yet", run `migration-produ
 
 ## Delivery charge
 ₹50, free above ₹100 for Akola city PIN codes 444001 to 444007, free above ₹499 elsewhere (items total, before coupon).
-The rule is repeated in `public/shop.js`, `public/checkout.html` and `api/create-order.js`; change all three together.
+The rule is in `src/lib.js` and `api/create-order.js`; change both together, then rebuild the site (see below).
 
 ## Checkout and PIN code lookup
 `api/pincode.js` gets city, taluka and state from the free service api.postalpincode.in (no key needed). If it is down, buyers can still order; the area is just not shown or saved.
@@ -73,3 +70,10 @@ It confirms the order and emails the buyer even if they close the page right aft
 - "Forgot password" emails a code to the registered address.
 - Run `migration-addresses.sql` once (adds "My address" and the address choice at checkout).
 - Run `migration-discount.sql` once (shows delivery charge and discount % separately after payment).
+
+## React and Tailwind design (previous look with frosted glass)
+- The pages are written in React with Tailwind CSS. The source is in `src/`.
+- `public/` holds the ready-built site, so Vercel needs no build step. Do not edit `public/app.js`, `public/app.css` or the `.html` files by hand.
+- After changing anything in `src/`, run `npm install` once, then `npm run build:site`, and upload `src/` and `public/`.
+- `public/shop.js` and `public/google.js` are no longer used. Delete them from your repository.
+- No new SQL files or environment variables are needed for this update.
